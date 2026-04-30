@@ -1,0 +1,77 @@
+/* ============================================
+   BUTTONS — strong, visible, premium
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 32px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+}
+
+.btn i {
+  font-size: 13px;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover i {
+  transform: translateX(3px);
+}
+
+/* Primary — dark ink button on cream */
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.btn-primary:hover {
+  background-color: var(--green);
+  border-color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(46, 168, 107, 0.35);
+}
+
+/* Ghost — bordered button */
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-ghost:hover {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+/* Light — for dark sections */
+.btn-light {
+  background-color: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+}
+.btn-light:hover {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(46, 168, 107, 0.35);
+}
+
+/* Ghost light — bordered on dark */
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--cream);
+  border-color: rgba(244, 239, 230, 0.3);
+}
+.btn-ghost-light:hover {
+  background-color: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+}

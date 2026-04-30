@@ -1,0 +1,158 @@
+/* ============================================
+   WORK / CAROUSEL — Editorial drag carousel
+   ============================================ */
+.work {
+  background-color: var(--ink);
+  color: var(--cream);
+  padding: 140px 0 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.work::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+}
+
+.carousel-wrap {
+  margin-top: 64px;
+  position: relative;
+}
+
+.carousel {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+  padding: 0 0 30px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green) rgba(255, 255, 255, 0.1);
+}
+.carousel:active {
+  cursor: grabbing;
+}
+
+.carousel::-webkit-scrollbar {
+  height: 4px;
+}
+.carousel::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+.carousel::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border-radius: 2px;
+}
+
+.carousel {
+  display: flex;
+  gap: 24px;
+  padding-left: max(32px, calc((100vw - 1240px) / 2 + 32px));
+  padding-right: max(32px, calc((100vw - 1240px) / 2 + 32px));
+}
+
+.slide {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.slide-image {
+  width: 100%;
+  height: 540px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--ink-soft);
+  position: relative;
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide:hover .slide-image img {
+  transform: scale(1.04);
+}
+
+.slide-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.slide-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--green);
+  line-height: 1.4;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.slide-meta h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.slide-meta p {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.45);
+}
+
+.carousel-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.5);
+}
+
+.carousel-hint i {
+  color: var(--green);
+  animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+
+@media (max-width: 960px) {
+  .work { padding: 80px 0 60px 0; }
+  .slide { width: 360px; }
+  .slide-image { height: 440px; }
+}
+
+@media (max-width: 540px) {
+  .slide { width: 78vw; }
+  .slide-image { height: 380px; }
+  .carousel { gap: 16px; padding-left: 20px; padding-right: 20px; }
+}
